@@ -5,25 +5,25 @@ const MovieContext = createContext()
 export const useMovieContext = () => useContext(MovieContext)
 
 export const MovieProvider = ({children}) => {
-    const [favorites, setFavourites] = useState([])
+    const [favorites, setFavorites] = useState([])
 
     useEffect(() => {
         const storedFavs = localStorage.getItem("favorites")
-        if (storedFavs) setFavourites(JSON.parse(storedFavs))
+        if (storedFavs) setFavorites(JSON.parse(storedFavs))
     }, [])
     
 
     useEffect(() => {
-        localStorage.setItem("favorites", JSON.stringify(favourites))
+        localStorage.setItem("favorites", JSON.stringify(favorites))
     }, [favorites])
 
     // anytime the user add or remove favorite, this will be upadted
     const addTofavorites = (movie) => {
-        setFavourites(prev => [...prev, movie])
+        setFavorites(prev => [...prev, movie])
     }
 
-    const removeFromFavourites = (movieId) => {
-        setFavourites(prev => prev.filter(movie = movie.id !== movieId))
+    const removeFromFavorites = (movieId) => {
+        setFavorites(prev => prev.filter(movie => movie.id !== movieId))
     }
 
     const isFavorite = (movieId) => {
@@ -33,13 +33,13 @@ export const MovieProvider = ({children}) => {
     const value = {
         favorites,
         addTofavorites,
-        removeFromFavourites,
+        removeFromFavorites,
         isFavorite
     }
 
 
     return <MovieContext.Provider value={value}>
-        {chidren}
+        {children}
         
     </MovieContext.Provider>
 }
